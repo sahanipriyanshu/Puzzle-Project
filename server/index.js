@@ -7,9 +7,13 @@ require('dotenv').config();
 const prisma = new PrismaClient();
 const app = express();
 const PORT = process.env.PORT || 5000;
+const path = require('path');
 
 app.use(cors());
 app.use(express.json());
+
+// Serve static files from the React app dist folder
+app.use(express.static(path.join(__dirname, '../dist')));
 
 const SECRET_KEY = 'LOGIC_LOOPER_V1';
 
@@ -175,6 +179,11 @@ app.get('/api/user/profile', authMiddleware, async (req, res) => {
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch profile' });
   }
+});
+
+// Catch-all to serve React's index.html for any other routes
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../dist/index.html'));
 });
 
 app.listen(PORT, () => {
