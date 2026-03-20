@@ -64,6 +64,41 @@ npm run dev
 
 The app will be available at `http://localhost:5173`.
 
+### 4. Development Flow
+For local development with full features (sync, leaderboard):
+1.  Ensure `server/dev.db` is initialized (Step 2).
+2.  Ensure `server/.env` has `DATABASE_URL="file:./dev.db"`.
+3.  Start backend (`cd server && npm run dev`).
+4.  Start frontend (`npm run dev`).
+
+## 🌐 Deployment Guide
+
+### Frontend Deployment (Static Hosting)
+The frontend is a Vite application. To deploy to Vercel, Netlify, or GitHub Pages:
+1.  Run `npm run build`.
+2.  The `dist` folder contains the static assets.
+3.  Ensure your environment variables (if any) are configured in the hosting provider.
+
+### Backend Deployment (Node.js)
+To deploy the Express server (e.g., to Render, Railway, or VPS):
+1.  **Environment Variables**: Set `DATABASE_URL` and `PORT`.
+2.  **Build Step**:
+    ```bash
+    cd server
+    npm install
+    npx prisma generate
+    npx prisma migrate deploy
+    ```
+3.  **Start Command**: `npm start` (runs `node index.js`).
+
+### Full-Stack (Single Server)
+If you want to host both on one server:
+1.  Build the frontend: `npm run build`.
+2.  The server in `server/index.js` is already configured to serve `../dist/index.html` for any non-API routes.
+3.  Deploy the `logic-looper` folder, ensuring both `server/` and `dist/` are uploaded.
+4.  Start with `npm start` from the root.
+
+
 ## 🧪 Testing
 The project includes a comprehensive suite of unit tests for the puzzle engines, score systems, and date utilities.
 

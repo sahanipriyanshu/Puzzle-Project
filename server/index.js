@@ -182,7 +182,7 @@ app.get('/api/user/profile', authMiddleware, async (req, res) => {
 });
 
 // Catch-all to serve React's index.html for any other routes
-app.get('*', (req, res) => {
+app.get('/*path', (req, res) => {
   res.sendFile(path.join(__dirname, '../dist/index.html'));
 });
 
