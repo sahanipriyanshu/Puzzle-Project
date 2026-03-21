@@ -9,6 +9,6 @@
     "start": "npm start --prefix backend"
   },
   "engines": {
-    "node": ">=20.19.0"
+    "node": ">=22.12.0"
   }
 }
