@@ -1,12 +1,20 @@
-import { useSelector } from 'react-redux'
-import { Link, useLocation } from 'react-router-dom'
+import { useSelector, useDispatch } from 'react-redux'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import StreakBadge from '../StreakBadge/StreakBadge'
+import { logout } from '../../store/authSlice'
 
 export default function Navbar() {
   const { user, isGuest } = useSelector((s) => s.auth)
   const { syncStatus, isOnline, pendingCount } = useSelector((s) => s.sync)
   const location = useLocation()
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    dispatch(logout())
+    navigate('/')
+  }
 
   const syncIndicator = () => {
     if (!isOnline) return { icon: '📡', label: 'Offline', color: 'text-yellow-400' }
@@ -78,9 +86,24 @@ export default function Navbar() {
 
           <StreakBadge />
 
-          {/* User avatar */}
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-neon-purple to-neon-blue flex items-center justify-center text-white text-xs font-bold">
-            {isGuest ? 'G' : user?.name?.[0]?.toUpperCase() || '?'}
+          {/* User avatar & Logout */}
+          <div className="flex items-center gap-2">
+            <div 
+              className="w-8 h-8 rounded-full bg-gradient-to-br from-neon-purple to-neon-blue flex items-center justify-center text-white text-xs font-bold border border-white/20"
+              title={user?.name || 'Guest'}
+            >
+              {isGuest ? 'G' : user?.name?.[0]?.toUpperCase() || '?'}
+            </div>
+            
+            <button
+              onClick={handleLogout}
+              className="p-1.5 rounded-lg text-gray-500 hover:text-red-400 hover:bg-red-400/10 transition-colors"
+              title="Sign Out"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clipRule="evenodd" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>

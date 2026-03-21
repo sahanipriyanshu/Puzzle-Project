@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
-import { loginAsGuest, loginStart, loginSuccess, loginFailure } from '../store/authSlice'
+import { loginAsGuest, loginStart, loginSuccess, loginFailure, logout } from '../store/authSlice'
 import { loadStreakFromStorage } from '../store/streakSlice'
 
 const features = [
@@ -107,13 +107,41 @@ export default function LandingPage() {
           </div>
         </motion.div>
 
-        {/* Right Column: Auth Form */}
+        {/* Right Column: Auth Form or Welcome Home */}
         <motion.div
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <div className="bg-navy-800/60 backdrop-blur-xl border border-navy-600/50 p-8 rounded-3xl shadow-2xl shadow-black/50">
+          {isLoading === false && useSelector(s => s.auth.isLoggedIn) ? (
+            <div className="bg-navy-800/60 backdrop-blur-xl border border-neon-blue/30 p-10 rounded-3xl shadow-2xl shadow-neon-blue/10 text-center">
+              <motion.div 
+                className="w-20 h-20 rounded-full bg-gradient-to-r from-neon-blue to-neon-purple mx-auto mb-6 flex items-center justify-center text-3xl"
+                animate={{ scale: [1, 1.1, 1] }}
+                transition={{ repeat: Infinity, duration: 2 }}
+              >
+                👋
+              </motion.div>
+              <h2 className="text-3xl font-bold text-white mb-2">Welcome Back!</h2>
+              <p className="text-gray-400 mb-8 text-lg">You are currently signed in as <span className="text-neon-blue font-semibold">{useSelector(s => s.auth.user?.name)}</span>.</p>
+              
+              <button
+                onClick={() => navigate('/game')}
+                className="w-full py-4 bg-gradient-to-r from-neon-blue to-neon-purple text-white font-bold text-xl rounded-xl hover:shadow-[0_0_30px_rgba(0,240,255,0.4)] transition-all flex items-center justify-center gap-2 group"
+              >
+                Play Today's Puzzle
+                <span className="group-hover:translate-x-1 transition-transform">→</span>
+              </button>
+
+              <button
+                onClick={() => dispatch(logout())}
+                className="mt-6 text-gray-500 hover:text-white text-sm transition-colors"
+              >
+                Sign out of this account
+              </button>
+            </div>
+          ) : (
+            <div className="bg-navy-800/60 backdrop-blur-xl border border-navy-600/50 p-8 rounded-3xl shadow-2xl shadow-black/50">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold text-white">
                 {isLogin ? 'Welcome Back' : 'Create Account'}
@@ -211,7 +239,7 @@ export default function LandingPage() {
                 Play as Guest →
               </button>
             </div>
-          </div>
+          )}
         </motion.div>
 
         {/* Mobile features (only visible on small screens) */}

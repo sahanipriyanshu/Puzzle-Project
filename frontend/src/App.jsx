@@ -10,6 +10,11 @@ import GamePage from './pages/GamePage'
 import ProfilePage from './pages/ProfilePage'
 import LeaderboardPage from './pages/LeaderboardPage'
 
+function ProtectedRoute({ children }) {
+  const { isLoggedIn } = useSelector((s) => s.auth)
+  return isLoggedIn ? children : <Navigate to="/" replace />
+}
+
 function AppContent() {
   const dispatch = useDispatch()
   const { isLoggedIn, isGuest } = useSelector((s) => s.auth)
@@ -22,24 +27,31 @@ function AppContent() {
   // Background sync hook
   useSync(isLoggedIn, isGuest)
 
-  if (!isLoggedIn) {
-    return (
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    )
-  }
-
   return (
     <>
-      <Navbar />
+      {isLoggedIn && <Navbar />}
       <Routes>
-        <Route path="/" element={<Navigate to="/game" replace />} />
-        <Route path="/game" element={<GamePage />} />
-        <Route path="/leaderboard" element={<LeaderboardPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="*" element={<Navigate to="/game" replace />} />
+        <Route path="/" element={<LandingPage />} />
+        
+        <Route path="/game" element={
+          <ProtectedRoute>
+            <GamePage />
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/leaderboard" element={
+          <ProtectedRoute>
+            <LeaderboardPage />
+          </ProtectedRoute>
+        } />
+        
+        <Route path="/profile" element={
+          <ProtectedRoute>
+            <ProfilePage />
+          </ProtectedRoute>
+        } />
+
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
   )
