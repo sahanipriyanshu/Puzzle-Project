@@ -15,12 +15,35 @@ const initialState = {
   user: saved.user,
   isGuest: saved.isGuest,
   isLoggedIn: saved.isLoggedIn,
+  isLoading: false,
+  error: null
 }
 
 const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
+    loginStart(state) {
+      state.isLoading = true;
+      state.error = null;
+    },
+    loginSuccess(state, action) {
+      state.isLoading = false;
+      state.isLoggedIn = true;
+      state.isGuest = false;
+      state.user = action.payload; // { id, name, email }
+      try {
+        localStorage.setItem('ll_auth', JSON.stringify({
+          user: state.user,
+          isGuest: false,
+          isLoggedIn: true,
+        }))
+      } catch {}
+    },
+    loginFailure(state, action) {
+      state.isLoading = false;
+      state.error = action.payload;
+    },
     loginAsGuest(state) {
       state.isGuest = true
       state.isLoggedIn = true
@@ -33,20 +56,6 @@ const authSlice = createSlice({
         }))
       } catch {}
     },
-
-    loginWithGoogle(state, action) {
-      state.isGuest = false
-      state.isLoggedIn = true
-      state.user = action.payload
-      try {
-        localStorage.setItem('ll_auth', JSON.stringify({
-          user: state.user,
-          isGuest: false,
-          isLoggedIn: true,
-        }))
-      } catch {}
-    },
-
     logout(state) {
       state.user = null
       state.isGuest = false
@@ -58,5 +67,5 @@ const authSlice = createSlice({
   },
 })
 
-export const { loginAsGuest, loginWithGoogle, logout } = authSlice.actions
+export const { loginStart, loginSuccess, loginFailure, loginAsGuest, logout } = authSlice.actions
 export default authSlice.reducer

@@ -44,6 +44,7 @@ export default function Navbar() {
         <div className="flex items-center gap-1">
           {[
             { to: '/game', label: 'Play' },
+            { to: '/leaderboard', label: 'Leaderboard' },
             { to: '/profile', label: 'Stats' },
           ].map(({ to, label }) => (
             <Link

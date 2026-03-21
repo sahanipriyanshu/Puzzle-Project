@@ -8,6 +8,7 @@ import Navbar from './components/Navbar/Navbar'
 import LandingPage from './pages/LandingPage'
 import GamePage from './pages/GamePage'
 import ProfilePage from './pages/ProfilePage'
+import LeaderboardPage from './pages/LeaderboardPage'
 
 function AppContent() {
   const dispatch = useDispatch()
@@ -36,6 +37,7 @@ function AppContent() {
       <Routes>
         <Route path="/" element={<Navigate to="/game" replace />} />
         <Route path="/game" element={<GamePage />} />
+        <Route path="/leaderboard" element={<LeaderboardPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="*" element={<Navigate to="/game" replace />} />
       </Routes>
