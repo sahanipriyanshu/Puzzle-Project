@@ -239,8 +239,9 @@ export default function LandingPage() {
                 Play as Guest →
               </button>
             </div>
-          )}
-        </motion.div>
+          </div>
+        )}
+      </motion.div>
 
         {/* Mobile features (only visible on small screens) */}
         <div className="grid grid-cols-2 gap-3 md:hidden mt-8 z-10 w-full px-4 text-center">
