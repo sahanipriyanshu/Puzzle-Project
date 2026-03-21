@@ -6,12 +6,12 @@ Logic Looper is a premium daily brain puzzle application designed for consistent
 
 ## 🚀 Key Features
 
-- **Puzzle of the Day**: New challenges every day (Number Matrix & Pattern Match) generated from a deterministic seed.
+- **Puzzle of the Day**: New challenges every day (Number Matrix, Pattern Match, Logical Sequence, & Word Scramble) generated from a deterministic seed.
 - **Offline-First**: Powered by **IndexedDB**, the app works 100% offline with LZ-String compression for local storage.
 - **Backend Sync**: Automatically syncs your scores and streaks to the cloud whenever you're online.
 - **Global Leaderboard**: Compete globally, with an intelligent ranking system calculating average completion times and accuracy.
 - **Activity Heatmap**: Track your progress with a GitHub-style 365-day activity grid.
-- **Streak System**: Build and maintain your daily puzzle streak to stay motivated.
+- **Streak System**: Build and maintain your Puzzle of the Day streak to stay motivated.
 - **Premium UX**: Smooth animations with **Framer Motion** and a responsive layout tailored for all devices.
 
 ## 🛠️ Tech Stack (MERN)
