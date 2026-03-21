@@ -58,7 +58,7 @@
     "@testing-library/user-event": "^14.6.1",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.1",
+    "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.27",
     "babel-jest": "^30.3.0",
     "eslint": "^9.39.4",
@@ -72,6 +72,6 @@
     "jest-environment-jsdom": "^30.3.0",
     "prettier": "^3.8.1",
     "tailwindcss": "^4.2.2",
-    "vite": "^8.0.1"
+    "vite": "^6.0.0"
   }
 }
