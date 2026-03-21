@@ -5,6 +5,8 @@ import { usePuzzle } from '../hooks/usePuzzle'
 import { useTimer } from '../hooks/useTimer'
 import NumberMatrixBoard from '../components/PuzzleBoard/NumberMatrixBoard'
 import PatternMatchBoard from '../components/PuzzleBoard/PatternMatchBoard'
+import LogicalSequenceBoard from '../components/PuzzleBoard/LogicalSequenceBoard'
+import WordScrambleBoard from '../components/PuzzleBoard/WordScrambleBoard'
 import Timer from '../components/Timer/Timer'
 import CompletionModal from '../components/CompletionModal/CompletionModal'
 import { getTodayStr, formatDate } from '../utils/dateUtils'
@@ -12,6 +14,8 @@ import { getTodayStr, formatDate } from '../utils/dateUtils'
 const PUZZLE_TITLES = {
   'number-matrix': { title: 'Number Matrix', icon: '🔢', desc: 'Fill the grid — each digit 1-4 appears once per row, column & box' },
   'pattern-match': { title: 'Pattern Match', icon: '🔮', desc: 'Identify the next number in the sequence' },
+  'logical-sequence': { title: 'Logical Sequence', icon: '🧬', desc: 'Find the missing number in the logic chain' },
+  'word-scramble': { title: 'Word Scramble', icon: '📝', desc: 'Unscramble the logic-themed word' },
 }
 
 import { getConflicts } from '../engine/numberMatrix'
@@ -169,6 +173,22 @@ export default function GamePage() {
                 )}
                 {puzzle.type === 'pattern-match' && (
                   <PatternMatchBoard
+                    puzzle={puzzle.puzzle}
+                    answer={puzzle.answer}
+                    onSelectAnswer={handleSelectAnswer}
+                    isCompleted={isCompleted}
+                  />
+                )}
+                {puzzle.type === 'logical-sequence' && (
+                  <LogicalSequenceBoard
+                    puzzle={puzzle.puzzle}
+                    answer={puzzle.answer}
+                    onSelectAnswer={handleSelectAnswer}
+                    isCompleted={isCompleted}
+                  />
+                )}
+                {puzzle.type === 'word-scramble' && (
+                  <WordScrambleBoard
                     puzzle={puzzle.puzzle}
                     answer={puzzle.answer}
                     onSelectAnswer={handleSelectAnswer}
