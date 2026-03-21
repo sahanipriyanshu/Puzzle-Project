@@ -20,6 +20,9 @@ export default function LandingPage() {
   const [isLogin, setIsLogin] = useState(true)
   const [formData, setFormData] = useState({ name: '', email: '', password: '' })
 
+  const isLoggedIn = useSelector(s => s.auth.isLoggedIn)
+  const userName = useSelector(s => s.auth.user?.name)
+
   const handleGuestPlay = () => {
     dispatch(loginAsGuest())
     dispatch(loadStreakFromStorage())
@@ -113,7 +116,7 @@ export default function LandingPage() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          {isLoading === false && useSelector(s => s.auth.isLoggedIn) ? (
+          {isLoading === false && isLoggedIn ? (
             <div className="bg-navy-800/60 backdrop-blur-xl border border-neon-blue/30 p-10 rounded-3xl shadow-2xl shadow-neon-blue/10 text-center">
               <motion.div 
                 className="w-20 h-20 rounded-full bg-gradient-to-r from-neon-blue to-neon-purple mx-auto mb-6 flex items-center justify-center text-3xl"
@@ -123,7 +126,7 @@ export default function LandingPage() {
                 👋
               </motion.div>
               <h2 className="text-3xl font-bold text-white mb-2">Welcome Back!</h2>
-              <p className="text-gray-400 mb-8 text-lg">You are currently signed in as <span className="text-neon-blue font-semibold">{useSelector(s => s.auth.user?.name)}</span>.</p>
+              <p className="text-gray-400 mb-8 text-lg">You are currently signed in as <span className="text-neon-blue font-semibold">{userName}</span>.</p>
               
               <button
                 onClick={() => navigate('/game')}
