@@ -20,7 +20,7 @@ Railway will automatically detect the project because we have configured the roo
 3. Select your `logic-looper` repository.
 4. Go to the project **Variables** tab in Railway and add:
    - `MONGODB_URI`: Your MongoDB connection string.
-   - `SECRET_KEY`: A strong random string for generating deterministic daily puzzles securely (e.g., `MY_SUPER_SECRET_KEY_123`).
+   - `SECRET_KEY`: A strong random string for generating deterministic Puzzle of the Day challenges securely (e.g., `MY_SUPER_SECRET_KEY_123`).
 5. Wait for the build and deployment to finish. Railway will run the frontend build and start the Express server automatically.
 6. Generate a domain in the **Settings -> Domain** section on Railway.
 
