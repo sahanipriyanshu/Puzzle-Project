@@ -34,6 +34,6 @@ export function createRng(seed) {
  */
 export function getPuzzleTypeForDate(dateStr) {
   const seed = generateSeed(dateStr)
-  const types = ['number-matrix', 'pattern-match']
+  const types = ['number-matrix', 'pattern-match', 'logical-sequence', 'word-scramble']
   return types[seed % types.length]
 }

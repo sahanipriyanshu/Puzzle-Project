@@ -6,7 +6,7 @@ import { loginAsGuest, loginStart, loginSuccess, loginFailure, logout } from '..
 import { loadStreakFromStorage } from '../store/streakSlice'
 
 const features = [
-  { icon: '🧩', title: 'Daily Puzzles', desc: '365 unique challenges that reset each day' },
+  { icon: '🧩', title: 'Puzzle of the Day', desc: '365 unique challenges that reset each day' },
   { icon: '🔥', title: 'Streak System', desc: 'Keep your streak alive, track your best' },
   { icon: '📊', title: 'Activity Heatmap', desc: 'GitHub-style visualization of your progress' },
   { icon: '🏆', title: 'Global Ranks', desc: 'Compete worldwide on time and accuracy' },

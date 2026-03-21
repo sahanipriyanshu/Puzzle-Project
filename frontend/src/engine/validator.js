@@ -12,8 +12,9 @@ export function validateSolution(type, puzzle, answer) {
   switch (type) {
     case 'number-matrix':
       return validateNumberMatrix(answer, puzzle.solution)
-    case 'pattern-match':
-      return validatePatternMatch(answer, puzzle.answer)
+    case 'logical-sequence':
+    case 'word-scramble':
+      return answer === puzzle.solution
     default:
       return false
   }

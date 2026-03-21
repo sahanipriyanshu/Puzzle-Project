@@ -57,7 +57,7 @@ export default function GamePage() {
     return () => clearInterval(interval)
   }, [saveProgress, puzzle.status])
 
-  const meta = PUZZLE_TITLES[puzzle.type] || { title: 'Daily Puzzle', icon: '🧩', desc: '' }
+  const meta = PUZZLE_TITLES[puzzle.type] || { title: 'Puzzle of the Day', icon: '🧩', desc: '' }
   const isCompleted = puzzle.status === 'completed'
 
   const handleHintClick = () => {

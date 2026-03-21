@@ -4,6 +4,8 @@ import { getTodayStr } from '../utils/dateUtils'
 import { generateSeed, getPuzzleTypeForDate } from '../engine/seedEngine'
 import { generateNumberMatrix } from '../engine/numberMatrix'
 import { generatePatternMatch } from '../engine/patternMatch'
+import { generateLogicalSequence } from '../engine/logicalSequence'
+import { generateWordScramble } from '../engine/wordScramble'
 import { loadPuzzleProgress, savePuzzleProgress, clearPuzzleProgress, saveDailyActivity, getDailyActivity } from '../db/idb'
 import { setPuzzle, updateCell, setAnswer, setCompleted, useHintAction } from '../store/puzzleSlice'
 import { useHint, getHintsUsed } from '../engine/hintEngine'
@@ -26,8 +28,12 @@ export function usePuzzle() {
     let puzzleData
     if (type === 'number-matrix') {
       puzzleData = generateNumberMatrix(seed)
-    } else {
+    } else if (type === 'pattern-match') {
       puzzleData = generatePatternMatch(seed)
+    } else if (type === 'logical-sequence') {
+      puzzleData = generateLogicalSequence(seed)
+    } else if (type === 'word-scramble') {
+      puzzleData = generateWordScramble(seed)
     }
 
     console.log(`[PuzzleEngine] Loaded today's puzzle (${type}). Solution:`, puzzleData.solution)

@@ -34,7 +34,7 @@ function generateSeed(dateStr) {
 
 function getPuzzleTypeForDate(dateStr) {
   const seed = generateSeed(dateStr);
-  const types = ['number-matrix', 'pattern-match'];
+  const types = ['number-matrix', 'pattern-match', 'logical-sequence', 'word-scramble'];
   return types[seed % types.length];
 }
 
@@ -114,7 +114,7 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
-// Get Daily Puzzle Configuration
+// Get Puzzle of the Day Configuration
 app.get('/api/daily-puzzle', (req, res) => {
   const today = new Date().toISOString().split('T')[0];
   const type = getPuzzleTypeForDate(today);
