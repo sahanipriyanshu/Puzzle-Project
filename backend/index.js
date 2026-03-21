@@ -22,7 +22,7 @@ mongoose.connect(process.env.MONGODB_URI)
 .then(() => console.log('✅ Connected to MongoDB'))
 .catch((err) => console.error('❌ Failed to connect to MongoDB', err));
 
-const SECRET_KEY = 'LOGIC_LOOPER_V1';
+const SECRET_KEY = process.env.SECRET_KEY || 'LOGIC_LOOPER_V1';
 
 /**
  * Deterministic seed generation (matches client-side logic)
