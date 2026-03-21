@@ -42,7 +42,7 @@ export function usePuzzle() {
     const existing = await getDailyActivity(dateStr)
     if (existing?.solved) {
       dispatch(setPuzzle({ type, puzzle: puzzleData, dateStr, savedProgress: null }))
-      dispatch(setCompleted({ score: existing.score }))
+      dispatch(setCompleted({ score: existing.score, timeTaken: existing.timeTaken }))
       return
     }
 
@@ -96,7 +96,7 @@ export function usePuzzle() {
     const hintsUsed = getHintsUsed(puzzle.dateStr)
     const score = calcScore(puzzle.timerSeconds, hintsUsed, 3)
 
-    dispatch(setCompleted({ score }))
+    dispatch(setCompleted({ score, timeTaken: puzzle.timerSeconds }))
     dispatch(updateStreak())
 
     // Persist to IndexedDB

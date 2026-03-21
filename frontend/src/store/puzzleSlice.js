@@ -94,6 +94,9 @@ const puzzleSlice = createSlice({
       state.status = 'completed'
       state.timerRunning = false
       state.score = action.payload.score
+      if (action.payload.timeTaken !== undefined) {
+        state.timerSeconds = action.payload.timeTaken
+      }
     },
 
     setError(state) {

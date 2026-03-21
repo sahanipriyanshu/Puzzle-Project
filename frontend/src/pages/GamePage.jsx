@@ -254,11 +254,16 @@ export default function GamePage() {
             {/* Completed state notice */}
             {isCompleted && (
               <motion.div
-                className="text-center text-neon-green font-semibold"
+                className="text-center flex flex-col items-center gap-2"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
               >
-                ✓ Today's puzzle complete! Come back tomorrow for a new one.
+                <div className="text-neon-green font-semibold">
+                  ✓ Today's puzzle complete! Come back tomorrow for a new one.
+                </div>
+                <div className="text-gray-400 text-sm font-mono bg-navy-800/50 px-3 py-1 rounded-lg border border-navy-700/50">
+                  Solved in <span className="text-white font-bold">{format(puzzle.timerSeconds)}</span>
+                </div>
               </motion.div>
             )}
           </motion.div>
